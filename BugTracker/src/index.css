@@ -1,0 +1,112 @@
+/* 1. Pull in Tailwind’s engine */
+@import "tailwindcss";
+
+/* 2. Project-wide design tokens (replace, extend, or delete at will) */
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Brand palette (OKLCH-friendly but hex works fine) */
+  --color-brand-50:  #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+
+  /* Issue-status colors */
+  --color-status-open:     #fb923c;  /* orange-500 */
+  --color-status-closed:   #10b981;  /* emerald-500 */
+  --color-status-critical: #ef4444;  /* rose-500 */
+
+  /* Spacing scale seed (used by dynamic utilities like `mt-17`) */
+  --spacing: 0.25rem;
+}
+
+/* 3. Base layer — resets + global styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-semibold text-slate-800 dark:text-slate-100;
+  }
+
+  a {
+    color: var(--color-brand-600);
+    transition: color .15s;
+  }
+  a:hover { color: var(--color-brand-700); }
+}
+
+/* 4. Component layer — reusable UI pieces */
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md
+      px-4 py-2 font-medium text-white shadow-sm
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+      disabled:opacity-50 motion-safe:transition;
+
+    background-color: var(--color-brand-600);
+  }
+  .btn-primary:hover { background-color: var(--color-brand-700); }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md border
+      px-4 py-2 font-medium shadow-sm
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+      disabled:opacity-50 motion-safe:transition;
+    @apply border-slate-300 bg-white text-slate-700 hover:bg-slate-50
+           dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+  }
+
+  /* Card */
+  .card-base {
+    @apply rounded-lg border p-4 shadow-sm
+      border-slate-200 bg-white
+      dark:border-slate-700 dark:bg-slate-800;
+  }
+
+  /* Status badges */
+  .badge-status-open,
+  .badge-status-closed,
+  .badge-status-critical {
+    @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold;
+  }
+
+  .badge-status-open {
+    background-color: color-mix(in oklab, var(--color-status-open) 15%, transparent);
+    color: var(--color-status-open);
+  }
+
+  .badge-status-closed {
+    background-color: color-mix(in oklab, var(--color-status-closed) 15%, transparent);
+    color: var(--color-status-closed);
+  }
+
+  .badge-status-critical {
+    background-color: color-mix(in oklab, var(--color-status-critical) 15%, transparent);
+    color: var(--color-status-critical);
+  }
+
+  /* Modal backdrop wrapper (for Headless UI `<Dialog>` etc.) */
+  .modal-wrapper {
+    @apply fixed inset-0 z-40 flex items-center justify-center p-4
+      bg-black/40 backdrop-blur-sm;
+  }
+}
+
+/* 5. Utilities layer (OPTIONAL overrides or custom utilities) */
+@layer utilities {
+  /* Example: safe-area padding helper */
+  .p-safe {
+    padding-block: env(safe-area-inset-block);
+    padding-inline: env(safe-area-inset-inline);
+  }
+}
